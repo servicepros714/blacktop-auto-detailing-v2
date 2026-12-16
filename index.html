@@ -3,6 +3,22 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!-- Google tag (GA4 property "Blacktop Auto Detailing Buena Park") -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TDWBVTTS"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      // Count taps on any call or text link as a lead.
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href^="tel:"], a[href^="sms:"]');
+        if (!a) return;
+        gtag('event', a.href.indexOf('sms:') === 0 ? 'text_click' : 'phone_call_click', {
+          link_url: a.href,
+          page_path: location.pathname
+        });
+      });
+    </script>
     <!--seo-->
     <title data-seo>Mobile Car Detailing Buena Park, CA | Blacktop Detailing</title>
     <meta data-seo name="description" content="Mobile car detailing in Buena Park, CA. Basic Detail $150, Premium Detail $200, $50 exterior wash add-on. Book online." />
