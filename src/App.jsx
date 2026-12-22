@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom'
 import { Toaster } from 'react-hot-toast'
 import Navbar from './components/Navbar.jsx'
@@ -7,11 +8,14 @@ import ScrollManager from './components/ScrollManager.jsx'
 import Seo from './components/Seo.jsx'
 import Home from './pages/Home.jsx'
 import Book from './pages/Book.jsx'
-import Checkout from './pages/Checkout.jsx'
 import Confirmation from './pages/Confirmation.jsx'
 import Landing from './pages/Landing.jsx'
 import NotFound from './pages/NotFound.jsx'
 import { LANDING_PAGES } from './lib/pages.js'
+
+// The checkout page pulls in Stripe (~1 MB of scripts). Load it only when someone
+// reaches /checkout, so the marketing pages don't download it.
+const Checkout = lazy(() => import('./pages/Checkout.jsx'));
 
 const FLOW = ['/book', '/checkout', '/confirmation']
 
@@ -28,7 +32,7 @@ export default function App() {
           <Route key={page.path} path={page.path} element={<Landing page={page} />} />
         ))}
         <Route path="/book" element={<Book />} />
-        <Route path="/checkout" element={<Checkout />} />
+        <Route path="/checkout" element={<Suspense fallback={null}><Checkout /></Suspense>} />
         <Route path="/confirmation" element={<Confirmation />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
